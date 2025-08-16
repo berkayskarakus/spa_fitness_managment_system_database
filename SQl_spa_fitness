@@ -1,0 +1,502 @@
+
+CREATE TABLE client 
+    ( 
+     client_id          VARCHAR2 (50 CHAR)  NOT NULL , 
+     client_name        VARCHAR2 (50 CHAR)  NOT NULL , 
+     client_surname     VARCHAR2 (50 CHAR)  NOT NULL , 
+     client_type        VARCHAR2 (100 CHAR)  NOT NULL , 
+     client_phone       VARCHAR2 (50 CHAR)  NOT NULL , 
+     client_room_number VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE client 
+    ADD 
+    CHECK (client_type IN ('HOTEL', 'HOUSEGUEST', 'OUTSIDE', 'RESIDANCE')) 
+;
+
+ALTER TABLE client 
+    ADD CONSTRAINT client_PK PRIMARY KEY ( client_id ) ;
+
+CREATE TABLE employee 
+    ( 
+     employee_id          VARCHAR2 (50 CHAR)  NOT NULL , 
+     employee_name        VARCHAR2 (50 CHAR)  NOT NULL , 
+     employee_surname     VARCHAR2 (50 CHAR)  NOT NULL , 
+     employee_age         INTEGER  NOT NULL , 
+     employee_gender      VARCHAR2 (100 CHAR)  NOT NULL , 
+     employee_base_salary NUMBER (10,2)  NOT NULL , 
+     start_time           DATE  NOT NULL , 
+     end_time             DATE  NOT NULL , 
+     "employee_e-mail"    VARCHAR2 (50 CHAR)  NOT NULL , 
+     employee_phone       VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE employee 
+    ADD 
+    CHECK (employee_gender IN ('FEMALE', 'I DO NOT WANT TO SPECIFY', 'MALE')) 
+;
+
+ALTER TABLE employee 
+    ADD CONSTRAINT employee_PK PRIMARY KEY ( employee_id ) ;
+
+CREATE TABLE fitness 
+    ( 
+     fitness_id                 VARCHAR2 (50 CHAR)  NOT NULL , 
+     class_type                 VARCHAR2 (100 CHAR)  NOT NULL , 
+     area                       VARCHAR2 (100 CHAR)  NOT NULL , 
+     employee_employee_id       VARCHAR2 (50 CHAR)  NOT NULL , 
+     reservation_reservation_id VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE fitness 
+    ADD 
+    CHECK (class_type IN ('HAMAK YOGA', 'NORMAL PILATES', 'PERSONAL TRAINER', 'REFORMER PILATES', 'STERTCHING', 'VOICE YOGA', 'WATER YOGA', 'YIN YOGA', 'YOGA')) 
+;
+
+ALTER TABLE fitness 
+    ADD 
+    CHECK (area IN ('YOGA AREA ', 'GARDEN', 'GYM', 'PILATES AREA', 'POOL', 'REFORMER AREA', 'TEMPLE')) 
+;
+
+ALTER TABLE fitness 
+    ADD CONSTRAINT fitness_PK PRIMARY KEY ( fitness_id ) ;
+
+CREATE TABLE payroll 
+    ( 
+     payroll_id           VARCHAR2 (50 CHAR)  NOT NULL , 
+     month                DATE  NOT NULL , 
+     base_salary          NUMBER (10,2)  NOT NULL , 
+     commission           NUMBER (10,2)  NOT NULL , 
+     service_charge       NUMBER (10,2)  NOT NULL , 
+     total_salary         NUMBER (10,2)  NOT NULL , 
+     employee_employee_id VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE payroll 
+    ADD CONSTRAINT payroll_PK PRIMARY KEY ( payroll_id ) ;
+
+CREATE TABLE Relation_7 
+    ( 
+     client_client_id           VARCHAR2 (50 CHAR)  NOT NULL , 
+     reservation_reservation_id VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE Relation_7 
+    ADD CONSTRAINT Relation_7_PK PRIMARY KEY ( reservation_reservation_id, client_client_id ) ;
+
+CREATE TABLE reservation 
+    ( 
+     reservation_id       VARCHAR2 (50 CHAR)  NOT NULL , 
+     service_type         VARCHAR2 (100 CHAR)  NOT NULL , 
+     reservation_date     DATE  NOT NULL , 
+     r_service_charge     NUMBER (10,2)  NOT NULL , 
+     total_price          NUMBER (10,2)  NOT NULL , 
+     room_room_name       VARCHAR2 (100 CHAR)  NOT NULL , 
+     employee_employee_id VARCHAR2 (50 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE reservation 
+    ADD 
+    CHECK (service_type IN ('FITNESS', 'SPA')) 
+;
+
+ALTER TABLE reservation 
+    ADD 
+    CHECK (room_room_name IN ('ANEMONE', 'CAMELLIA', 'CARNATION', 'CHRYSANTHEMUM', 'DAFFODIL', 'DAISY', 'FITNESS', 'HIBISCUS', 'IRIS', 'JASMINE', 'LAVANDER', 'LILY', 'MAGNOLIA', 'MARIGOLD', 'ORCHID', 'PEONY', 'POPPY', 'ROSE', 'SUNFLOWER', 'TULIP', 'VIOLET')) 
+;
+
+ALTER TABLE reservation 
+    ADD CONSTRAINT reservation_PK PRIMARY KEY ( reservation_id ) ;
+
+CREATE TABLE room 
+    ( 
+     room_name VARCHAR2 (100 CHAR)  NOT NULL , 
+     room_type VARCHAR2 (100 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE room 
+    ADD 
+    CHECK (room_name IN ('ANEMONE', 'CAMELLIA', 'CARNATION', 'CHRYSANTHEMUM', 'DAFFODIL', 'DAISY', 'FITNESS', 'HIBISCUS', 'IRIS', 'JASMINE', 'LAVANDER', 'LILY', 'MAGNOLIA', 'MARIGOLD', 'ORCHID', 'PEONY', 'POPPY', 'ROSE', 'SUNFLOWER', 'TULIP', 'VIOLET')) 
+;
+
+ALTER TABLE room 
+    ADD 
+    CHECK (room_type IN ('CABANA', 'COUPLE', 'GOOD VIEW', 'THAI ROOM')) 
+;
+
+ALTER TABLE room 
+    ADD CONSTRAINT room_PK PRIMARY KEY ( room_name ) ;
+
+CREATE TABLE spa 
+    ( 
+     massage_id                 VARCHAR2 (50 CHAR)  NOT NULL , 
+     massage                    VARCHAR2 (100 CHAR)  NOT NULL , 
+     employee_employee_id       VARCHAR2 (50 CHAR)  NOT NULL , 
+     reservation_reservation_id VARCHAR2 (50 CHAR)  NOT NULL , 
+     room_room_name             VARCHAR2 (100 CHAR)  NOT NULL 
+    ) 
+;
+
+ALTER TABLE spa 
+    ADD 
+    CHECK (massage IN ('THAI ', 'BALI', 'CLASSIC', 'FACIAL', 'FOOT', 'FOUR-HAND', 'HAMAM', 'HOT OIL')) 
+;
+
+ALTER TABLE spa 
+    ADD 
+    CHECK (room_room_name IN ('ANEMONE', 'CAMELLIA', 'CARNATION', 'CHRYSANTHEMUM', 'DAFFODIL', 'DAISY', 'FITNESS', 'HIBISCUS', 'IRIS', 'JASMINE', 'LAVANDER', 'LILY', 'MAGNOLIA', 'MARIGOLD', 'ORCHID', 'PEONY', 'POPPY', 'ROSE', 'SUNFLOWER', 'TULIP', 'VIOLET')) 
+;
+CREATE UNIQUE INDEX spa__IDX ON spa 
+    ( 
+     room_room_name ASC 
+    ) 
+;
+
+ALTER TABLE spa 
+    ADD CONSTRAINT spa_PK PRIMARY KEY ( massage_id ) ;
+
+ALTER TABLE fitness 
+    ADD CONSTRAINT fitness_employee_FK FOREIGN KEY 
+    ( 
+     employee_employee_id
+    ) 
+    REFERENCES employee 
+    ( 
+     employee_id
+    ) 
+;
+
+ALTER TABLE fitness 
+    ADD CONSTRAINT fitness_reservation_FK FOREIGN KEY 
+    ( 
+     reservation_reservation_id
+    ) 
+    REFERENCES reservation 
+    ( 
+     reservation_id
+    ) 
+;
+
+ALTER TABLE payroll 
+    ADD CONSTRAINT payroll_employee_FK FOREIGN KEY 
+    ( 
+     employee_employee_id
+    ) 
+    REFERENCES employee 
+    ( 
+     employee_id
+    ) 
+;
+
+ALTER TABLE Relation_7 
+    ADD CONSTRAINT Relation_7_client_FK FOREIGN KEY 
+    ( 
+     client_client_id
+    ) 
+    REFERENCES client 
+    ( 
+     client_id
+    ) 
+;
+
+ALTER TABLE Relation_7 
+    ADD CONSTRAINT Relation_7_reservation_FK FOREIGN KEY 
+    ( 
+     reservation_reservation_id
+    ) 
+    REFERENCES reservation 
+    ( 
+     reservation_id
+    ) 
+;
+
+ALTER TABLE reservation 
+    ADD CONSTRAINT reservation_employee_FK FOREIGN KEY 
+    ( 
+     employee_employee_id
+    ) 
+    REFERENCES employee 
+    ( 
+     employee_id
+    ) 
+;
+
+ALTER TABLE reservation 
+    ADD CONSTRAINT reservation_room_FK FOREIGN KEY 
+    ( 
+     room_room_name
+    ) 
+    REFERENCES room 
+    ( 
+     room_name
+    ) 
+;
+
+ALTER TABLE spa 
+    ADD CONSTRAINT spa_employee_FK FOREIGN KEY 
+    ( 
+     employee_employee_id
+    ) 
+    REFERENCES employee 
+    ( 
+     employee_id
+    ) 
+;
+
+ALTER TABLE spa 
+    ADD CONSTRAINT spa_reservation_FK FOREIGN KEY 
+    ( 
+     reservation_reservation_id
+    ) 
+    REFERENCES reservation 
+    ( 
+     reservation_id
+    ) 
+;
+
+ALTER TABLE spa 
+    ADD CONSTRAINT spa_room_FK FOREIGN KEY 
+    ( 
+     room_room_name
+    ) 
+    REFERENCES room 
+    ( 
+     room_name
+    ) 
+;
+
+
+
+INSERT INTO client (client_id, client_name, client_surname, client_type, client_phone, client_room_number)
+VALUES ('C1', 'ALI', 'YILMAZ', 'HOTEL', '05321234567', '101');
+INSERT INTO client (client_id, client_name, client_surname, client_type, client_phone, client_room_number)
+VALUES ('C2', 'JOHN', 'YILMAZ', 'HOUSEGUEST', '05321234567', '102');
+INSERT INTO client (client_id, client_name, client_surname, client_type, client_phone, client_room_number)
+VALUES ('C3', 'MEHMET', 'YILMAZ', 'OUTSIDE', '05321234567', '111');
+INSERT INTO client (client_id, client_name, client_surname, client_type, client_phone, client_room_number)
+VALUES ('C4', 'JENNEFER', 'YILMAZ', 'OUTSIDE', '05321234567', '222');
+INSERT INTO client (client_id, client_name, client_surname, client_type, client_phone, client_room_number)
+VALUES ('C5', 'LEILA', 'YILMAZ', 'OUTSIDE', '05321234567', '999');
+
+INSERT INTO room (room_name, room_type) VALUES ('ANEMONE', 'COUPLE');
+INSERT INTO room (room_name, room_type) VALUES ('CAMELLIA', 'COUPLE');
+INSERT INTO room (room_name, room_type) VALUES ('CARNATION', 'GOOD VIEW');
+INSERT INTO room (room_name, room_type) VALUES ('CHRYSANTHEMUM', 'CABANA');
+INSERT INTO room (room_name, room_type) VALUES ('DAFFODIL', 'THAI ROOM');
+INSERT INTO room (room_name, room_type) VALUES ('FITNESS', 'CABANA');
+INSERT INTO room (room_name, room_type) VALUES ('IRIS', 'GOOD VIEW');
+
+
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E1', 'ALI', 'YILMAZ', 30, 'MALE', 1500, TO_DATE('2020-10-01', 'YYYY-MM-DD'), TO_DATE('2028-10-01', 'YYYY-MM-DD'), 'ADILEGUZEL@GMAIL.COM', '05321234567');
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E2', 'GUNES', 'ELAGOZ', 21, 'FEMALE', 2000, TO_DATE('2020-10-01', 'YYYY-MM-DD'),TO_DATE('2023-10-01', 'YYYY-MM-DD') , 'GUNES@GMAIL.COM', '05321234589');
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E3', 'SEYMA', 'BASPINAR', 30, 'FEMALE', 2500, TO_DATE('2019-10-01', 'YYYY-MM-DD'),TO_DATE('2023-10-01', 'YYYY-MM-DD') , 'SEYMA@GMAIL.COM', '05321234590');
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E4', 'GOZDE', 'KOC', 40, 'FEMALE', 3000, TO_DATE('2018-10-01', 'YYYY-MM-DD'), TO_DATE('2023-10-01', 'YYYY-MM-DD'), 'GOZDE@GMAIL.COM', '05321234591');
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E5', 'UMUTCAN', 'KIZILIRMAK', 30, 'MALE', 3500, TO_DATE('2017-10-01', 'YYYY-MM-DD'), TO_DATE('2023-10-01', 'YYYY-MM-DD'), 'KIZILIRMAK@GMAIL.COM', '05321234592');
+INSERT INTO employee (employee_id, employee_name, employee_surname, employee_age, employee_gender, employee_base_salary, start_time, end_time, "employee_e-mail", employee_phone)
+VALUES ('E6', 'SUNA', 'DURU', 35, 'FEMALE', 2500, TO_DATE('2020-10-01', 'YYYY-MM-DD'),TO_DATE('2023-10-01', 'YYYY-MM-DD'), 'SUNA@GMAIL.COM', '05321234588');
+
+
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P1', TO_DATE('2023-10-01', 'YYYY-MM-DD'), 1500, 200, 400, 2100, 'E1');
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P2', TO_DATE('2023-10-01', 'YYYY-MM-DD'), 2000, 300, 400, 2700, 'E2');
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P3', TO_DATE('2023-10-01', 'YYYY-MM-DD'), 2500, 400, 400, 3300, 'E3');
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P4', TO_DATE('2024-01-01', 'YYYY-MM-DD'), 3000, 500, 400, 3900, 'E4');
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P5', TO_DATE('2025-04-01', 'YYYY-MM-DD'), 3500, 600, 400, 4500, 'E5');
+INSERT INTO payroll (payroll_id, month, base_salary, commission, service_charge, total_salary, employee_employee_id)
+VALUES ('P6', TO_DATE('2019-04-05', 'YYYY-MM-DD'), 2500, 700, 400, 3600, 'E6');
+
+
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R1', 'SPA', TO_DATE('2025-01-17', 'YYYY-MM-DD'), 10, 110, 'DAFFODIL', 'E6');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R2', 'SPA', TO_DATE('2025-08-16', 'YYYY-MM-DD'), 20, 220, 'CAMELLIA', 'E6');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R3', 'SPA', TO_DATE('2025-09-15', 'YYYY-MM-DD'), 30, 330, 'CARNATION', 'E6');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R4', 'SPA', TO_DATE('2025-11-01', 'YYYY-MM-DD'), 50, 550, 'CHRYSANTHEMUM', 'E6');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R5', 'SPA', TO_DATE('2025-06-14', 'YYYY-MM-DD'), 80, 880, 'IRIS', 'E6');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R6', 'FITNESS', TO_DATE('2025-03-19', 'YYYY-MM-DD'), 10, 110, 'FITNESS', 'E4');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R7', 'FITNESS', TO_DATE('2025-01-18', 'YYYY-MM-DD'), 20, 220, 'FITNESS', 'E4');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R8', 'FITNESS', TO_DATE('2025-04-10', 'YYYY-MM-DD'), 70, 770, 'FITNESS', 'E4');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R9', 'FITNESS', TO_DATE('2025-03-21', 'YYYY-MM-DD'), 30, 330, 'FITNESS', 'E4');
+INSERT INTO reservation (reservation_id, service_type, reservation_date, r_service_charge, total_price, room_room_name, employee_employee_id)
+VALUES ('R10', 'FITNESS', TO_DATE('2025-07-11', 'YYYY-MM-DD'), 60, 600, 'FITNESS', 'E4');
+
+
+
+INSERT INTO spa (massage_id, massage, employee_employee_id, reservation_reservation_id, room_room_name)
+VALUES ('S1', 'BALI', 'E6', 'R1', 'DAFFODIL');
+INSERT INTO spa (massage_id, massage, employee_employee_id, reservation_reservation_id, room_room_name)
+VALUES ('S2', 'BALI', 'E6', 'R2', 'CAMELLIA');
+INSERT INTO spa (massage_id, massage, employee_employee_id, reservation_reservation_id, room_room_name)
+VALUES ('S3', 'CLASSIC', 'E6', 'R3', 'CARNATION');
+INSERT INTO spa (massage_id, massage, employee_employee_id, reservation_reservation_id, room_room_name)
+VALUES ('S4', 'FACIAL', 'E6', 'R4', 'CHRYSANTHEMUM');
+INSERT INTO spa (massage_id, massage, employee_employee_id, reservation_reservation_id, room_room_name)
+VALUES ('S5', 'FOOT', 'E6', 'R5', 'IRIS');
+
+
+INSERT INTO fitness (fitness_id, class_type, area, employee_employee_id, reservation_reservation_id)
+VALUES ('F1', 'PERSONAL TRAINER', 'GYM', 'E4', 'R6');
+INSERT INTO fitness (fitness_id, class_type, area, employee_employee_id, reservation_reservation_id)
+VALUES ('F2', 'WATER YOGA', 'POOL', 'E4', 'R7');
+INSERT INTO fitness (fitness_id, class_type, area, employee_employee_id, reservation_reservation_id)
+VALUES ('F3', 'PERSONAL TRAINER', 'GYM', 'E4', 'R8');
+INSERT INTO fitness (fitness_id, class_type, area, employee_employee_id, reservation_reservation_id)
+VALUES ('F4', 'NORMAL PILATES', 'GARDEN', 'E4', 'R9');
+INSERT INTO fitness (fitness_id, class_type, area, employee_employee_id, reservation_reservation_id)
+VALUES ('F5', 'PERSONAL TRAINER', 'GYM', 'E4', 'R10');
+
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C1', 'R1');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C2', 'R2');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C3', 'R3');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C4', 'R4');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C5', 'R5');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C1', 'R6');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C2', 'R7');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C3', 'R8');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C4', 'R9');
+INSERT INTO Relation_7 (client_client_id, reservation_reservation_id)
+VALUES ('C5', 'R10');
+ 
+SELECT client_name, client_surname FROM client;
+
+ 
+SELECT * FROM client WHERE client_type = 'HOTEL';
+
+ 
+SELECT * FROM client WHERE client_room_number = '101';
+ 
+SELECT employee_name, employee_surname, employee_base_salary FROM employee;
+
+ 
+SELECT * FROM employee WHERE employee_age > 25 AND employee_gender = 'MALE';
+
+ 
+SELECT * FROM fitness WHERE class_type LIKE '%YOGA%';
+
+ 
+SELECT * FROM fitness WHERE area = 'GYM';
+
+ 
+SELECT f.class_type, e.employee_name, e.employee_surname
+FROM fitness f
+JOIN employee e ON f.employee_employee_id = e.employee_id;
+
+ 
+SELECT * FROM payroll;
+
+ 
+SELECT * FROM payroll WHERE total_salary > 3000;
+ 
+SELECT * FROM reservation WHERE service_type = 'SPA';
+
+ 
+SELECT * FROM reservation WHERE room_room_name = 'LAVANDER';
+
+ 
+SELECT r.reservation_id, e.employee_name, e.employee_surname
+FROM reservation r
+JOIN employee e ON r.employee_employee_id = e.employee_id;
+
+SELECT * FROM room;
+
+ 
+SELECT * FROM room WHERE room_type = 'THAI ROOM';
+
+ 
+SELECT * FROM spa WHERE massage = 'THAI ';
+
+ 
+SELECT s.massage, e.employee_name, e.employee_surname
+FROM spa s
+JOIN employee e ON s.employee_employee_id = e.employee_id;
+
+
+SELECT c.client_name, c.client_surname, r.reservation_date
+FROM Relation_7 rel
+JOIN client c ON rel.client_client_id = c.client_id
+JOIN reservation r ON rel.reservation_reservation_id = r.reservation_id;
+
+
+SELECT r.*
+FROM Relation_7 rel
+JOIN reservation r ON rel.reservation_reservation_id = r.reservation_id
+WHERE rel.client_client_id = 'C2';
+
+ SELECT c.client_name, c.client_surname, s.massage
+FROM Relation_7 rel
+JOIN client c ON rel.client_client_id = c.client_id
+JOIN reservation r ON rel.reservation_reservation_id = r.reservation_id
+JOIN spa s ON s.reservation_reservation_id = r.reservation_id;
+
+SELECT c.client_name, c.client_surname, r.reservation_date, r.service_type
+FROM client c
+JOIN Relation_7 rel ON c.client_id = rel.client_client_id
+JOIN reservation r ON rel.reservation_reservation_id = r.reservation_id;
+
+SELECT c.client_name, c.client_surname, s.massage
+FROM client c
+JOIN Relation_7 rel ON c.client_id = rel.client_client_id
+JOIN reservation r ON rel.reservation_reservation_id = r.reservation_id
+JOIN spa s ON s.reservation_reservation_id = r.reservation_id;
+
+SELECT r.reservation_date, f.class_type, e.employee_name, e.employee_surname
+FROM fitness f
+JOIN reservation r ON f.reservation_reservation_id = r.reservation_id
+JOIN employee e ON f.employee_employee_id = e.employee_id
+WHERE f.class_type LIKE '%YOGA%';
+
+SELECT e.employee_name, e.employee_surname, p.total_salary
+FROM employee e
+JOIN payroll p ON e.employee_id = p.employee_employee_id
+WHERE p.total_salary > 3000;
+
+SELECT e.employee_name, e.employee_surname, s.room_room_name
+FROM spa s
+JOIN employee e ON s.employee_employee_id = e.employee_id
+WHERE s.massage = 'THAI ';
+
+SELECT e.employee_name, e.employee_surname, r.reservation_date
+FROM fitness f
+JOIN employee e ON f.employee_employee_id = e.employee_id
+JOIN reservation r ON f.reservation_reservation_id = r.reservation_id
+WHERE f.class_type = 'PERSONAL TRAINER';
+----DROP TABLE client CASCADE CONSTRAINTS;
+--DROP TABLE employee CASCADE CONSTRAINTS;
+--DROP TABLE fitness CASCADE CONSTRAINTS;
+--DROP TABLE spa CASCADE CONSTRAINTS;
+--DROP TABLE reservation CASCADE CONSTRAINTS;
+--DROP TABLE payroll CASCADE CONSTRAINTS;
+--DROP TABLE room CASCADE CONSTRAINTS;
+--DROP TABLE relation_7 CASCADE CONSTRAINTS;
